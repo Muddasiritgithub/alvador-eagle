@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-text-primary font-body antialiased;
+}
+
+/* Glass card — used sparingly, on elevated surfaces only */
+.glass {
+  background: rgba(24, 29, 41, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Signature: flight-arc line, used behind hero + section dividers */
+.arc-line {
+  stroke: url(#arcGradient);
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.5;
+}
+
+::selection {
+  background: #c9a24b;
+  color: #0b0e14;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Mail, Search, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { Button, Card, ErrorState, LoadingState, PageHeader, StatusBadge } from "@/components/admin/ui";
+import { Button, Card, EmailStatus, ErrorState, LoadingState, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { adminFetch, formatDate } from "@/lib/admin/client";
 import { LEAD_STATUSES, type Lead, type LeadStatus, type Paginated } from "@/lib/admin/types";
 import { cn } from "@/lib/utils";
@@ -74,6 +74,9 @@ function LeadDrawer({
           <div>
             <h2 className="font-display text-xl font-semibold text-night">{lead.name}</h2>
             <p className="text-sm text-night-muted">Received {formatDate(lead.created_at)}</p>
+            <div className="mt-2">
+              <EmailStatus lead={lead} detailed />
+            </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 hover:bg-paper-soft">
             <X className="h-5 w-5" />
@@ -258,7 +261,10 @@ export default function AdminLeadsPage() {
                     <td className="px-5 py-4 text-night">{lead.service_label ?? "—"}</td>
                     <td className="px-5 py-4 text-night">{lead.budget ?? "—"}</td>
                     <td className="px-5 py-4">
-                      <StatusBadge status={lead.status} />
+                      <div className="flex flex-col items-start gap-1">
+                        <StatusBadge status={lead.status} />
+                        <EmailStatus lead={lead} />
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-5 py-4 text-night-muted">{formatDate(lead.created_at)}</td>
                   </tr>

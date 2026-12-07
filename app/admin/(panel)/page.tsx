@@ -3,7 +3,7 @@
 import { ArrowRight, CalendarDays, FolderKanban, Inbox, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Card, ErrorState, LoadingState, PageHeader, StatusBadge } from "@/components/admin/ui";
+import { Card, EmailStatus, ErrorState, LoadingState, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { adminFetch, formatDate } from "@/lib/admin/client";
 import { LEAD_STATUSES, type Stats } from "@/lib/admin/types";
 
@@ -96,7 +96,10 @@ export default function AdminDashboardPage() {
                       {lead.service_label ?? "No service selected"} · {formatDate(lead.created_at)}
                     </p>
                   </div>
-                  <StatusBadge status={lead.status} />
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <StatusBadge status={lead.status} />
+                    <EmailStatus lead={lead} />
+                  </div>
                 </li>
               ))}
             </ul>

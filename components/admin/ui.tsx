@@ -1,8 +1,8 @@
 // Small building blocks shared by the admin pages.
 
-import { Loader2 } from "lucide-react";
+import { Loader2, MailCheck, MailX } from "lucide-react";
 import type { ReactNode } from "react";
-import { LEAD_STATUSES, type LeadStatus } from "@/lib/admin/types";
+import { LEAD_STATUSES, type Lead, type LeadStatus } from "@/lib/admin/types";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
@@ -22,6 +22,27 @@ export function StatusBadge({ status }: { status: LeadStatus }) {
   return (
     <span className={cn("inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold", s?.tone)}>
       {s?.label ?? status}
+    </span>
+  );
+}
+
+/** Shows whether the owner was emailed about a lead. */
+export function EmailStatus({ lead, detailed = false }: { lead: Lead; detailed?: boolean }) {
+  if (lead.notified_at) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-brand-green/10 px-2.5 py-0.5 text-xs font-semibold text-brand-green">
+        <MailCheck className="h-3.5 w-3.5" />
+        {detailed ? `Email sent · ${new Date(lead.notified_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}` : "Email sent"}
+      </span>
+    );
+  }
+  return (
+    <span
+      title={lead.notification_error ?? "No email was sent for this lead"}
+      className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-600"
+    >
+      <MailX className="h-3.5 w-3.5" />
+      {detailed ? `Email not sent${lead.notification_error ? ` — ${lead.notification_error}` : ""}` : "Email failed"}
     </span>
   );
 }

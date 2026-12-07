@@ -55,6 +55,7 @@ class Lead extends Model
         return [
             'status' => LeadStatus::class,
             'service' => Service::class,
+            'notified_at' => 'datetime',
         ];
     }
 }

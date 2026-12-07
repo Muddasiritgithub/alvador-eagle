@@ -28,6 +28,9 @@ class LeadResource extends JsonResource
             'status' => $this->status->value,
             'source' => $this->source,
             'notes' => $this->notes,
+            // Did the "new enquiry" email reach the owner?
+            'notified_at' => $this->notified_at?->toIso8601String(),
+            'notification_error' => $this->notification_error,
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

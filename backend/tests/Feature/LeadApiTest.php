@@ -44,6 +44,28 @@ class LeadApiTest extends TestCase
         Mail::assertSent(LeadConfirmation::class, fn ($mail) => $mail->hasTo('jane@example.com'));
     }
 
+    public function test_the_admin_can_see_that_the_owner_email_was_sent(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/leads', $this->validPayload())->assertCreated();
+
+        $lead = Lead::firstOrFail();
+        $this->assertNotNull($lead->notified_at);
+        $this->assertNull($lead->notification_error);
+    }
+
+    public function test_the_admin_can_see_why_an_email_was_not_sent(): void
+    {
+        config(['mail.default' => 'log']); // email not configured on the server
+
+        $this->postJson('/api/leads', $this->validPayload())->assertCreated();
+
+        $lead = Lead::firstOrFail();
+        $this->assertNull($lead->notified_at);
+        $this->assertStringContainsString('not configured', $lead->notification_error);
+    }
+
     public function test_invalid_input_returns_field_errors(): void
     {
         $this->postJson('/api/leads', [

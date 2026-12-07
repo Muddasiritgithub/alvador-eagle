@@ -26,6 +26,10 @@ export type Lead = {
   source: string;
   notes: string | null;
   created_at: string;
+  /** When the "new enquiry" email reached the owner (null = not sent). */
+  notified_at: string | null;
+  /** Why the email failed, if it did. */
+  notification_error: string | null;
 };
 
 export type AdminProject = Project & {

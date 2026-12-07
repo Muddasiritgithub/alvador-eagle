@@ -25,7 +25,7 @@
 1. https://github.com/apps/vercel/installations/new → account `Muddasiritgithub`
 2. **Only select repositories** → `alvador-eagle` → **Install**
 3. Vercel → har project → Settings → Git → repo connect karo
-   (`alvador-eagle-api` ka Root Directory `backend` pehle se set hai)
+   (`alvador-eagle-api` ke liye Root Directory `backend` set karna; CLI deploys ke waqt ye khaali rehta hai)
 
 Uske baad har `git push` pe dono khud deploy honge.
 
@@ -45,10 +45,12 @@ Naya migration ho to apne PC se production DB pe chalao (env vars `.deploy.env` 
 
 ## Emails
 
-Abhi `MAIL_MAILER=log` hai — contact form kaam karta hai, leads admin panel mein aate hain,
-lekin email nahi jati. Gmail App Password (https://myaccount.google.com/apppasswords) bana kar
-API project mein `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`,
-`MAIL_USERNAME`, `MAIL_PASSWORD` set karo aur redeploy karo.
+Gmail SMTP (App Password) live hai: har naye contact form pe
+1. aapko `muddasirbalouch89@gmail.com` pe lead ki email aati hai (Reply seedha client ko jata hai),
+2. client ko confirmation email jati hai.
+
+App Password badalna ho: https://myaccount.google.com/apppasswords → naya banao → `.deploy.env` mein
+`GMAIL_APP_PASSWORD` update karo → API project mein `MAIL_PASSWORD` update karke redeploy.
 
 ## Free plans ki hadood
 

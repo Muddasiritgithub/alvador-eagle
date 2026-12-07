@@ -4,7 +4,7 @@ Teen free services istemal hongi. Teeno mein **"Sign up with GitHub"** chuno (ac
 
 | Hissa | Service | Address milega |
 |---|---|---|
-| MySQL database | [Aiven](https://aiven.io) — free MySQL | (sirf backend use karega) |
+| Database | [Aiven](https://aiven.io) — free PostgreSQL (Frankfurt) | (sirf backend use karega) |
 | Laravel API | [Render](https://render.com) — free web service | `https://alvador-eagle-api.onrender.com` |
 | Website + admin | [Vercel](https://vercel.com) — free Hobby plan | `https://alvador-eagle.vercel.app` |
 
@@ -14,8 +14,9 @@ Teen free services istemal hongi. Teeno mein **"Sign up with GitHub"** chuno (ac
 
 ## Step 1 — Database (Aiven)
 
-1. aiven.io → Sign up → **Create service** → **MySQL**
-2. Plan: **Free** · Cloud/region: jo sab se qareeb ho (jaise Europe) → **Create service**
+1. aiven.io → Sign up → **Create service**
+   > Aiven ne free **MySQL** band kar diya hai, is liye free **PostgreSQL** use hota hai. Laravel dono ke saath same chalta hai.
+2. Service type **PostgreSQL** · Plan: **Free** · Region: **DigitalOcean Frankfurt (do-fra)** → **Create service**
 3. Service "Running" hone tak intezar karo (2–3 minute)
 4. **Overview** page se ye cheezein kahin note kar lo:
    - **Host**, **Port**, **User** (`avnadmin`), **Password**, **Database name** (`defaultdb`)
@@ -40,7 +41,7 @@ Jo line aaye (`base64:...`) use copy kar lo.
 | `APP_KEY` | Step 2 wali line |
 | `APP_URL` | `https://alvador-eagle-api.onrender.com` |
 | `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | Aiven se (Step 1) |
-| `MYSQL_CA_PEM` | `ca.pem` file Notepad mein kholo, **poora text** copy-paste karo |
+| `DB_CA_PEM` | `ca.pem` file Notepad mein kholo, **poora text** copy-paste karo |
 | `FRONTEND_URL` | `https://alvador-eagle.vercel.app` (Step 5 mein confirm karenge) |
 | `ADMIN_PASSWORD` | Admin panel ka mazboot password |
 | `MAIL_PASSWORD` | Gmail App Password (neeche dekho). Abhi na ho to khaali chhor do — form phir bhi kaam karega, sirf email nahi jayegi |

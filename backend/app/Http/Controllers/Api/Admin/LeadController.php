@@ -32,9 +32,10 @@ class LeadController extends Controller
             ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
             ->when($filters['search'] ?? null, function ($q, $search) {
                 $q->where(fn ($q) => $q
-                    ->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('company', 'like', "%{$search}%"));
+                    // whereLike is case-insensitive on MySQL, PostgreSQL and SQLite alike
+                    ->whereLike('name', "%{$search}%")
+                    ->orWhereLike('email', "%{$search}%")
+                    ->orWhereLike('company', "%{$search}%"));
             })
             ->latest()
             ->paginate($filters['per_page'] ?? 20)

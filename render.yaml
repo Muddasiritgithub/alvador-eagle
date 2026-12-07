@@ -6,6 +6,7 @@ services:
     name: alvador-eagle-api
     runtime: docker
     plan: free
+    region: frankfurt # same city as the database (Aiven do-fra)
     dockerContext: ./backend
     dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /up
@@ -27,9 +28,9 @@ services:
       - key: PHP_CLI_SERVER_WORKERS
         value: "4"
 
-      # --- Database (Aiven free MySQL) ---
+      # --- Database (Aiven free PostgreSQL, Frankfurt) ---
       - key: DB_CONNECTION
-        value: mysql
+        value: pgsql
       - key: DB_HOST
         sync: false
       - key: DB_PORT
@@ -40,7 +41,9 @@ services:
         sync: false
       - key: DB_PASSWORD
         sync: false
-      - key: MYSQL_CA_PEM # full contents of Aiven's ca.pem
+      - key: DB_SSLMODE # encrypted + verifies the server certificate
+        value: verify-full
+      - key: DB_CA_PEM # Aiven project CA certificate (full text)
         sync: false
 
       # --- Drivers suited to a single small API server ---

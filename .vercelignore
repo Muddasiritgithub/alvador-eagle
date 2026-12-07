@@ -1,0 +1,8 @@
+# Files Vercel must never receive (the website only needs the Next.js app)
+.deploy.env
+.env
+.env.*
+!.env.example
+backend
+node_modules
+.next

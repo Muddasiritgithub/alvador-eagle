@@ -2,11 +2,13 @@
 # Runs every time the server (re)starts.
 set -e
 
-# Managed MySQL (e.g. Aiven) requires an SSL certificate. Paste the CA file's
-# contents into the MYSQL_CA_PEM environment variable and it is written here.
-if [ -n "$MYSQL_CA_PEM" ]; then
-    printf '%s\n' "$MYSQL_CA_PEM" > /app/storage/mysql-ca.pem
-    export MYSQL_ATTR_SSL_CA=/app/storage/mysql-ca.pem
+# Managed databases (e.g. Aiven) use SSL. Put the provider's CA certificate in
+# the DB_CA_PEM environment variable; it is written to a file and used to verify
+# the database server (PostgreSQL: sslrootcert, MySQL: MYSQL_ATTR_SSL_CA).
+if [ -n "$DB_CA_PEM" ]; then
+    printf '%s\n' "$DB_CA_PEM" > /app/storage/db-ca.pem
+    export DB_SSLROOTCERT=/app/storage/db-ca.pem
+    export MYSQL_ATTR_SSL_CA=/app/storage/db-ca.pem
 fi
 
 php artisan config:cache

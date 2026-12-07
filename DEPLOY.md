@@ -1,100 +1,63 @@
-# Deploy guide — free hosting
+# Deployment — live setup (free)
 
-Teen free services istemal hongi. Teeno mein **"Sign up with GitHub"** chuno (account: `Muddasiritgithub`).
-
-| Hissa | Service | Address milega |
+| Hissa | Kahan | Address |
 |---|---|---|
-| Database | [Aiven](https://aiven.io) — free PostgreSQL (Frankfurt) | (sirf backend use karega) |
-| Laravel API | [Render](https://render.com) — free web service | `https://alvador-eagle-api.onrender.com` |
-| Website + admin | [Vercel](https://vercel.com) — free Hobby plan | `https://alvador-eagle.vercel.app` |
+| Website + admin panel | Vercel project `alvador-eagle` (Next.js) | https://alvador-eagle.vercel.app |
+| Laravel API | Vercel project `alvador-eagle-api` (PHP runtime `vercel-php`, folder `backend/`) | https://alvador-eagle-api.vercel.app |
+| Database | Aiven free **PostgreSQL**, Frankfurt (`alvador-eagle-db`) | (sirf API use karta hai) |
 
-> Order zaroori hai: **Database → Backend → Website**.
+> Aiven ne free MySQL band kar diya aur Render free plan ke liye bhi card maangta hai, isliye
+> API bhi Vercel pe chalti hai aur database PostgreSQL hai. Laravel dono ke saath same chalta hai;
+> apne PC pe aap MySQL (XAMPP) hi use kar sakte ho.
 
----
+## Secrets kahan hain?
 
-## Step 1 — Database (Aiven)
+- Sab production secrets Vercel ke **Environment Variables** mein encrypted hain
+  (Vercel → project → Settings → Environment Variables).
+- Unki local copy **`.deploy.env`** mein hai (git-ignored, GitHub pe kabhi nahi jati):
+  tokens, `APP_KEY`, `ADMIN_PASSWORD` (admin login), `DB_PASSWORD`.
+- Database se SSL connection server certificate verify karke hota hai (`sslmode=verify-full`,
+  certificate: `backend/certs/aiven-ca.pem` — public certificate hai, secret nahi).
 
-1. aiven.io → Sign up → **Create service**
-   > Aiven ne free **MySQL** band kar diya hai, is liye free **PostgreSQL** use hota hai. Laravel dono ke saath same chalta hai.
-2. Service type **PostgreSQL** · Plan: **Free** · Region: **DigitalOcean Frankfurt (do-fra)** → **Create service**
-3. Service "Running" hone tak intezar karo (2–3 minute)
-4. **Overview** page se ye cheezein kahin note kar lo:
-   - **Host**, **Port**, **User** (`avnadmin`), **Password**, **Database name** (`defaultdb`)
-   - **CA certificate → Download** (`ca.pem` file)
+## Update kaise deploy hota hai
 
-## Step 2 — APP_KEY banao (apne PC pe)
+**Option A — automatic (recommended):** Vercel GitHub App ko repo ka access do:
+1. https://github.com/apps/vercel/installations/new → account `Muddasiritgithub`
+2. **Only select repositories** → `alvador-eagle` → **Install**
+3. Vercel → har project → Settings → Git → repo connect karo
+   (`alvador-eagle-api` ka Root Directory `backend` pehle se set hai)
 
+Uske baad har `git push` pe dono khud deploy honge.
+
+**Option B — CLI se (abhi yahi chal raha hai):**
+```bash
+# website (project root se)
+npx vercel deploy --prod --token <VERCEL_TOKEN> --scope muddasiritgithubs-projects
+# API
+cd backend && npx vercel deploy --prod --token <VERCEL_TOKEN> --scope muddasiritgithubs-projects
 ```
-cd backend
-php artisan key:generate --show
-```
-Jo line aaye (`base64:...`) use copy kar lo.
 
-## Step 3 — Backend (Render)
+## Database migrations
 
-1. render.com → Sign up with GitHub
-2. **New → Blueprint** → repo `alvador-eagle` chuno (agar nazar na aaye: "Configure GitHub" se is repo ko access do)
-3. Render `render.yaml` padh kar ye values maangega:
+Naya migration ho to apne PC se production DB pe chalao (env vars `.deploy.env` aur Aiven se):
+`DB_CONNECTION=pgsql`, `DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME` (Aiven), `DB_PASSWORD`,
+`DB_SSLMODE=verify-full`, `DB_SSLROOTCERT=<path to aiven-ca.pem without spaces>` → `php -d extension=pdo_pgsql artisan migrate --force`.
 
-| Field | Kya daalna hai |
-|---|---|
-| `APP_KEY` | Step 2 wali line |
-| `APP_URL` | `https://alvador-eagle-api.onrender.com` |
-| `DB_HOST` / `DB_PORT` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | Aiven se (Step 1) |
-| `DB_CA_PEM` | `ca.pem` file Notepad mein kholo, **poora text** copy-paste karo |
-| `FRONTEND_URL` | `https://alvador-eagle.vercel.app` (Step 5 mein confirm karenge) |
-| `ADMIN_PASSWORD` | Admin panel ka mazboot password |
-| `MAIL_PASSWORD` | Gmail App Password (neeche dekho). Abhi na ho to khaali chhor do — form phir bhi kaam karega, sirf email nahi jayegi |
+## Emails
 
-4. **Apply** → build shuru (pehli dafa 5–10 minute)
-5. Jab "Live" ho jaye, browser mein `https://alvador-eagle-api.onrender.com` kholo. Ye aana chahiye:
-   ```
-   {"name":"Alvador Eagle API","status":"ok", ...}
-   ```
-   Agar service ka naam alag mila ho (jaise `alvador-eagle-api-x1y2`), to wahi address aage har jagah use karo aur `APP_URL` bhi update karo.
+Abhi `MAIL_MAILER=log` hai — contact form kaam karta hai, leads admin panel mein aate hain,
+lekin email nahi jati. Gmail App Password (https://myaccount.google.com/apppasswords) bana kar
+API project mein `MAIL_MAILER=smtp`, `MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`,
+`MAIL_USERNAME`, `MAIL_PASSWORD` set karo aur redeploy karo.
 
-## Step 4 — Website (Vercel)
+## Free plans ki hadood
 
-1. vercel.com → Sign up with GitHub
-2. **Add New… → Project** → `alvador-eagle` → **Import**
-3. Framework: **Next.js** (khud detect hoga). Root Directory: `./` hi rehne do
-4. **Environment Variables** mein ye 2 daalo:
+- **Vercel Hobby** personal / non-commercial use ke liye hai — business ke liye live karte waqt Pro plan.
+- **Aiven free** PostgreSQL: 1 GB, ek node; lambi inactivity pe Aiven service ko power-off kar sakta hai
+  (console se dobara on hoti hai).
+- Serverless pe cron nahi chalta, is liye purane leads ka auto-delete (24 months) abhi nahi chalta.
 
-| Name | Value |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://alvador-eagle.vercel.app` |
-| `NEXT_PUBLIC_API_URL` | `https://alvador-eagle-api.onrender.com` |
+## Docker / Render (optional, future)
 
-5. **Deploy** → 2–3 minute → website live 🎉
-
-## Step 5 — Dono ko aapas mein milao
-
-Vercel jo **asli address** de (Project → Domains mein dikhta hai):
-- Render → service → **Environment** → `FRONTEND_URL` = woh address → **Save** (khud redeploy hoga)
-- Vercel → Project → **Settings → Environment Variables** → `NEXT_PUBLIC_SITE_URL` = woh address → **Deployments → … → Redeploy**
-
-## Step 6 — Test karo
-
-- Website kholo, pages aur links check karo
-- Contact form bhejo → "Message received"
-- `/admin` → `muddasirbalouch89@gmail.com` + Step 3 wala `ADMIN_PASSWORD` → Leads mein aapka message
-
----
-
-## Gmail App Password (asli emails ke liye)
-
-1. myaccount.google.com → **Security** → **2-Step Verification** on karo
-2. Search karo **"App passwords"** → naam `Alvador Eagle` → **Create**
-3. 16 letters ka password milega → Render mein `MAIL_PASSWORD` mein daalo (spaces ke baghair)
-
-## Aage se updates
-
-Bas `git push` karo — **Vercel aur Render dono khud** naya version deploy kar dete hain.
-
-## Free plans ki hadood (zaroor parho)
-
-- **Render free** backend 15 minute khaali rehne pe so jata hai; agli request pe jaagne mein ~1 minute lagta hai. Admin login ya contact form pehli dafa slow lag sakta hai — dobara try karo.
-  *Optional:* [UptimeRobot](https://uptimerobot.com) (free) se har 5 minute `https://alvador-eagle-api.onrender.com/up` ping karwao to backend jaagta rehta hai.
-- **Render free** pe cron jobs nahi chalte, is liye purane leads ka auto-delete abhi nahi chalega.
-- **Vercel Hobby** sirf personal / non-commercial use ke liye hai. Business ke liye live karte waqt Pro plan ya apna server lena hoga.
-- Free plans ki shartein badal sakti hain — sign up karte waqt current limits dekh lena.
+`backend/Dockerfile`, `backend/docker/start.sh` aur `render.yaml` kisi bhi Docker host
+(Render paid/card ke saath, VPS, etc.) ke liye tayyar hain.

@@ -90,7 +90,7 @@ yarn dev                       # website → http://localhost:3000
 
 ## Online deploy karna
 
-Free hosting (Vercel + Render + Aiven) ki poori step-by-step guide: **[DEPLOY.md](DEPLOY.md)**
+Live: **https://alvador-eagle.vercel.app** (website) · **https://alvador-eagle-api.vercel.app** (API). Setup, secrets aur update ka tareeqa: **[DEPLOY.md](DEPLOY.md)**
 
 ## API
 

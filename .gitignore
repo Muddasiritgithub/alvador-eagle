@@ -17,3 +17,6 @@ next-env.d.ts
 # misc
 .DS_Store
 *.log
+
+# deployment tokens (never commit)
+.deploy.env

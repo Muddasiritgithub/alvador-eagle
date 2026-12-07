@@ -1,0 +1,80 @@
+# Render Blueprint — creates the Laravel API on Render's free plan.
+# Render dashboard → New → Blueprint → pick this GitHub repo.
+# Values marked `sync: false` are secrets: Render asks you to paste them.
+services:
+  - type: web
+    name: alvador-eagle-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      # --- App ---
+      - key: APP_NAME
+        value: Alvador Eagle
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY # run `php artisan key:generate --show` in /backend and paste the result
+        sync: false
+      - key: APP_URL # e.g. https://alvador-eagle-api.onrender.com
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: PHP_CLI_SERVER_WORKERS
+        value: "4"
+
+      # --- Database (Aiven free MySQL) ---
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_CA_PEM # full contents of Aiven's ca.pem
+        sync: false
+
+      # --- Drivers suited to a single small API server ---
+      - key: SESSION_DRIVER
+        value: array
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      # --- Website + admin ---
+      - key: FRONTEND_URL # your Vercel address, e.g. https://alvador-eagle.vercel.app
+        sync: false
+      - key: OWNER_EMAIL
+        value: muddasirbalouch89@gmail.com
+      - key: ADMIN_NAME
+        value: Muddasir
+      - key: ADMIN_EMAIL
+        value: muddasirbalouch89@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      # --- Email (Gmail SMTP with an App Password) ---
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        value: muddasirbalouch89@gmail.com
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        value: muddasirbalouch89@gmail.com
+      - key: MAIL_FROM_NAME
+        value: Alvador Eagle

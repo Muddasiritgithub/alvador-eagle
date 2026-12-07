@@ -88,6 +88,10 @@ yarn dev                       # website → http://localhost:3000
 | `yarn dev:webpack` | Agar Turbopack mein koi masla aaye                                       |
 | `yarn preview`     | Asli speed dekhni ho — production build + server (pages ~10ms mein)      |
 
+## Online deploy karna
+
+Free hosting (Vercel + Render + Aiven) ki poori step-by-step guide: **[DEPLOY.md](DEPLOY.md)**
+
 ## API
 
 | Method | URL                           | Kaam                                   |

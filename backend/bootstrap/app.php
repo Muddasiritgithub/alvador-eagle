@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);
+
+        // Hosting platforms (Render, load balancers) sit in front of the app.
+        // Trusting their forwarded headers gives us the visitor's real IP
+        // (needed for per-visitor rate limits) and correct https:// URLs.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // API callers always get JSON errors (never an HTML error page or login redirect).

@@ -10,10 +10,32 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px; /* anchors land below the fixed navbar */
+}
+
+/* Very large screens (or zoomed-out browsers): everything sized in rem —
+   text, spacing and the content column — grows a little so the page doesn't
+   look tiny in the middle of a huge monitor. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 18px;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 20px;
+  }
 }
 
 body {
-  @apply bg-ink text-text-primary font-body antialiased;
+  @apply bg-paper text-night font-body antialiased;
+}
+
+/* Form fields in the admin panel */
+@layer components {
+  .admin-input {
+    @apply w-full rounded-lg border border-paper-line bg-white px-3 py-2.5 text-sm text-night outline-none transition placeholder:text-night-muted/60 focus:border-brand-blue focus:ring-4 focus:ring-brand-blue/10;
+  }
 }
 
 /* Glass card — used sparingly, on elevated surfaces only */
@@ -24,16 +46,157 @@ body {
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* Signature: flight-arc line, used behind hero + section dividers */
-.arc-line {
-  stroke: url(#arcGradient);
-  stroke-width: 1.5;
-  fill: none;
-  opacity: 0.5;
+/* Hero gradient band with the diagonal bottom edge */
+.hero-gradient {
+  clip-path: polygon(0 0, 100% 0, 100% 52%, 0 100%);
+}
+@media (max-width: 1023px) {
+  .hero-gradient {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+  }
+}
+
+/* Fade the edges of horizontally scrolling rows */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Mouse-follow spotlight used on service cards */
+.spotlight {
+  background-image: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232,53,43, 0.09),
+    transparent 60%
+  );
+}
+
+/* ---------- Click feedback (see components/site/click-effects.tsx) ---------- */
+
+/* Ring + coloured sparks drawn where the user clicks */
+.click-fx {
+  position: fixed;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.click-fx__ring {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid rgba(232, 53, 43, 0.55);
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.18), transparent 70%);
+  animation: fx-ring 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.click-fx__spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--c);
+  animation: fx-spark 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes fx-ring {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes fx-spark {
+  from {
+    transform: rotate(var(--a)) translateX(6px) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateX(34px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Buttons and pill links press in slightly, like a physical button */
+a,
+button,
+summary,
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):active,
+a.rounded-full:active,
+[role="tab"]:active {
+  transform: scale(0.96);
+}
+
+/* FAQ answers fade in when opened */
+details[open] > :not(summary) {
+  animation: fx-reveal 0.35s ease-out;
+}
+@keyframes fx-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Page-change loader (see components/site/route-progress.tsx) ---------- */
+
+/* Glow + moving shine on the top progress bar */
+.route-bar {
+  position: relative;
+  box-shadow: 0 0 12px rgba(232, 53, 43, 0.55), 0 0 4px rgba(245, 166, 35, 0.6);
+  overflow: hidden;
+}
+.route-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: route-shine 1.1s ease-in-out infinite;
+}
+@keyframes route-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+
+/* Spinning gradient ring around the logo (logo colours) */
+.route-ring {
+  background: conic-gradient(from 0deg, #e8352b, #ff7a1a, #f5a623, #1fa55b, #2f7fe8, #e8352b);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: route-spin 1s linear infinite;
+}
+.route-ring--soft {
+  opacity: 0.35;
+  filter: blur(6px);
+  animation-duration: 1.8s;
+  animation-direction: reverse;
+}
+@keyframes route-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 ::selection {
-  background: #c9a24b;
+  background: #F5A623;
   color: #0b0e14;
 }
 

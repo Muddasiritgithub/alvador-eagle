@@ -1,72 +1,117 @@
-# Alvador Eagle — Phase 1 Foundation
+# Alvador Eagle — Website + API
 
-Ye Phase 1 (Foundation) ka real scaffold hai — apni machine pe download karke seedha
-kaam shuru kar sakte ho.
-
-## Kya already ban chuka hai
-
-- Next.js 15 (App Router) + React 19 + TypeScript, correct config
-- Tailwind design system — `tailwind.config.ts` mein Alvador Eagle ke apne tokens
-  (ink background, gold accent, signal blue/violet/teal, glass surfaces)
-- Signature hero section (`components/sections/hero.tsx`) — generic aurora-blob
-  template *nahi*, balke ek "flight-arc / global routing" motif jo Eagle + global
-  delivery ka concept visually carry karta hai
-- Reusable `Button` component with variants (primary/secondary/ghost) — yehi pattern
-  baaki 150+ components ke liye follow karna hai
-- Full Prisma schema (`prisma/schema.prisma`) — User, Client, Project, Invoice,
-  Message, Lead, BlogPost, PortfolioItem, JobOpening — Phase 3 & 4 dono cover karta hai
-- Clerk provider wired in root layout
-- `.env.example` — Clerk, Cloudinary, Resend, Database, sab keys ki jagah
-
-## Folder architecture (route groups se marketing/dashboard/admin alag)
+Software agency ki marketing website (Next.js) aur uska backend (Laravel + MySQL).
 
 ```
-app/
-  (marketing)/        → public website: Home, About, Services, Pricing...
-  (dashboard)/         → client portal: Projects, Invoices, Messages
-  (admin)/              → admin panel: Manage Users, CMS, Analytics
-  layout.tsx            → fonts, ClerkProvider
-  globals.css           → design tokens, glass utility, reduced-motion
-
-components/
-  ui/                  → primitives: Button, Input, Card, Badge, Modal...
-  sections/             → page sections: Hero, ServicesGrid, CaseStudies...
-
-lib/
-  utils.ts              → cn() helper
-  (aage: auth.ts, email.ts, cloudinary.ts, prisma.ts yahan aayenge)
-
-prisma/
-  schema.prisma          → full data model
+alvador-eagle/
+├── app/                         → Next.js pages (App Router)
+│   ├── (marketing)/             → public website (navbar + footer)
+│   │   ├── page.tsx             → homepage  /
+│   │   ├── services/[slug]/     → 10 service pages  /services/seo-services ...
+│   │   ├── privacy/, terms/     → legal pages
+│   ├── admin/                   → admin panel  /admin  (login, dashboard, leads, projects)
+│   ├── api/admin/               → login/logout + secure proxy to Laravel (token in httpOnly cookie)
+│   ├── layout.tsx               → fonts + site-wide SEO metadata
+│   ├── opengraph-image.tsx      → social-share image, code se generate
+│   ├── sitemap.ts, robots.ts, not-found.tsx, icon.png (logo se bana favicon)
+├── middleware.ts                → /admin ko bina login ke block karta hai
+├── components/
+│   ├── site/                    → navbar, footer, logo, page hero, legal layout
+│   ├── sections/                → homepage sections (hero, services, work, contact...)
+│   ├── portfolio/               → projects ke code-drawn product mockups
+│   ├── admin/                   → admin panel ke components (sidebar, project form...)
+│   └── ui/                      → reusable parts (Reveal, GradientCanvas, GenerativeCover)
+├── lib/
+│   ├── site-data.ts             → website content (services, projects, stats...)
+│   ├── service-details.ts       → har service page ka detailed content + FAQs
+│   ├── seo.ts                   → site name, description, keywords, email
+│   ├── api.ts                   → public Laravel API calls
+│   └── admin/                   → admin panel ke types aur API helpers
+├── public/brand/logo.png        → aapka logo (yahan rakhna hai)
+└── backend/                     → Laravel 12 API (MySQL)
 ```
 
-## Setup (apni machine pe)
+## Admin panel
+
+`http://localhost:3000/admin` → `backend/.env` wale `ADMIN_EMAIL` / `ADMIN_PASSWORD` se login.
+
+- **Dashboard** — total leads, last 30 days, pipeline, latest enquiries
+- **Leads** — status filter, search, detail panel (status badlo, notes likho, email reply, delete)
+- **Projects** — portfolio add/edit/hide/delete, live preview ke saath. Save karte hi website pe update.
+
+## Content kahan badlein?
+
+| Kya badalna hai                    | File                               |
+|------------------------------------|------------------------------------|
+| Services, stats, process, tech list| `lib/site-data.ts`                 |
+| Portfolio projects                 | Admin API se, ya `backend/database/seeders/ProjectSeeder.php` |
+| SEO title / description / email    | `lib/seo.ts`                       |
+| Brand colors                       | `tailwind.config.ts` → `brand`     |
+| Hero ki heading                    | `components/sections/hero.tsx`     |
+
+Saari images **code se generate** hoti hain (SVG/Canvas) — koi stock photo nahi, koi copyright issue nahi.
+
+## Setup
+
+### 1. Backend (Laravel + MySQL)
+
+1. XAMPP Control Panel kholo → **MySQL → Start**
+2. phpMyAdmin (http://localhost/phpmyadmin) mein `alvador_eagle` naam ka database banao (utf8mb4_unicode_ci)
+3. `backend/.env` mein `ADMIN_PASSWORD=` ke aage apna mazboot password likho
+4. Terminal:
 
 ```bash
-npm install
-cp .env.example .env
-npx prisma generate
-npx prisma migrate dev --name init
-npm run dev
+cd backend
+php artisan migrate --seed     # tables + admin account + portfolio projects
+php artisan serve              # API → http://localhost:8000
 ```
 
-Node_modules is sandbox mein install nahi kiya — wo har machine ke liye alag
-compile hote hain aur zip mein daalna practical nahi. `npm install` local pe
-2 minute ka kaam hai.
+Tests: `php artisan test`
 
-## Roadmap — agle phases (har ek apni session mein, quality maintain karne ke liye)
+Server pe (production) ek cron entry lagani hai taake purane leads (24 mahine) aur expired login tokens khud delete hote rahein:
 
-1. **Phase 2 — Marketing pages**: About, Services, Industries, Case Studies,
-   Portfolio, Pricing, Blog, Careers, Contact (real content ke saath, placeholder nahi)
-2. **Phase 3 — Client dashboard**: Clerk auth flows, Projects list, Invoices,
-   Messages, Notifications
-3. **Phase 4 — Admin panel**: CMS for Blog/Portfolio, Lead management, Analytics
-4. **Phase 8 — Contact system**: form → Lead in DB → Resend email → CRM view
-5. **Phase 9 — AI features**: chatbot + quote generator (yahi tumhara sabse bada
-   differentiator ban sakta hai vs competitors)
+```
+* * * * * cd /path/to/backend && php artisan schedule:run >> /dev/null 2>&1
+```
 
-## Tip
+### 2. Frontend (Next.js)
 
-Har naya component isi pattern se banao: `ui/` primitives ko `sections/` mein
-compose karo, `sections/` ko pages mein compose karo. 150-250 components ka target
-isi discipline se realistically achieve hota hai — ek dum se nahi.
+```bash
+yarn install
+cp .env.example .env.local
+yarn dev                       # website → http://localhost:3000
+```
+
+| Command            | Kab use karna hai                                                        |
+|--------------------|--------------------------------------------------------------------------|
+| `yarn dev`         | Code likhte waqt (Turbopack). Har page pehli dafa compile hota hai, isliye thoda slow |
+| `yarn dev:webpack` | Agar Turbopack mein koi masla aaye                                       |
+| `yarn preview`     | Asli speed dekhni ho — production build + server (pages ~10ms mein)      |
+
+## API
+
+| Method | URL                           | Kaam                                   |
+|--------|-------------------------------|----------------------------------------|
+| GET    | `/api/admin/stats`            | Dashboard numbers (admin)              |
+| POST   | `/api/leads`                  | Contact form (3/min per IP, honeypot)  |
+| GET    | `/api/projects`               | Published portfolio projects           |
+| GET    | `/api/projects/{slug}`        | Ek project                             |
+| POST   | `/api/auth/login`             | Admin login → Bearer token             |
+| GET    | `/api/auth/me`                | Logged-in user                         |
+| POST   | `/api/auth/logout`            | Token revoke                           |
+| CRUD   | `/api/admin/leads`            | Leads dekhna / status badalna (admin)  |
+| CRUD   | `/api/admin/projects`         | Portfolio manage karna (admin)         |
+
+## Emails
+
+Har naye lead pe 2 emails jaati hain: aapko (`OWNER_EMAIL`) notification, aur client ko confirmation.
+Abhi `MAIL_MAILER=log` hai — emails `backend/storage/logs/laravel.log` mein likhi jaati hain.
+Asli email bhejne ke liye `backend/.env` mein SMTP set karo (e.g. Gmail App Password ke saath):
+
+```
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=muddasirbalouch89@gmail.com
+MAIL_PASSWORD=<gmail app password>
+```

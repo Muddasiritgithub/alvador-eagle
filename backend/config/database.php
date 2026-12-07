@@ -97,7 +97,9 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
-            'sslrootcert' => env('DB_SSLROOTCERT'),
+            // CA used to verify the database server. A relative path (e.g. certs/aiven-ca.pem)
+            // is resolved from the project root, so it works on any host.
+            'sslrootcert' => ($ca = env('DB_SSLROOTCERT')) && ! preg_match('#^([A-Za-z]:)?[\\\\/]#', $ca) ? base_path($ca) : $ca,
         ],
 
         'sqlsrv' => [

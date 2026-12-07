@@ -20,3 +20,9 @@ next-env.d.ts
 
 # deployment tokens (never commit)
 .deploy.env
+
+# Vercel CLI link folders
+.vercel
+
+.vercel
+.env*

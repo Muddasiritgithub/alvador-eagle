@@ -227,7 +227,7 @@ export function Navbar() {
               light ? "bg-night text-white hover:bg-night/85" : "bg-white/20 text-white hover:bg-white/30"
             )}
           >
-            Start a project
+            Book a call
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -269,7 +269,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-3 flex items-center justify-center gap-1 rounded-full bg-night px-4 py-3 font-semibold text-white"
               >
-                Start a project <ArrowRight className="h-4 w-4" />
+                Book a discovery call <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>

@@ -14,7 +14,7 @@ import { ProjectMockup } from "@/components/portfolio/mockups";
 import { Fit } from "@/components/ui/fit";
 import { GenerativeCover } from "@/components/ui/generative-cover";
 import { Reveal } from "@/components/ui/reveal";
-import type { Project, ProjectCategory } from "@/lib/site-data";
+import { isConceptProject, type Project, type ProjectCategory } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const FILTERS: ("All" | ProjectCategory)[] = [
@@ -99,6 +99,11 @@ export function ProjectCard({
             <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
               {project.category} · {project.year}
             </span>
+            {isConceptProject(project.slug) && (
+              <span className="absolute right-5 top-5 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                Concept project
+              </span>
+            )}
           </motion.div>
         </div>
 
@@ -166,13 +171,13 @@ export function Work({
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-semibold text-brand-red">Selected work</p>
+            <p className="font-semibold text-brand-red">Featured projects</p>
             <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-night sm:text-5xl">
-              Products people love to use.
+              Products we design, build and ship.
             </h2>
             <p className="mt-5 text-lg text-night-muted">
-              From live logistics maps to AI tutors — a look at the kind of
-              products we design, build and ship end to end.
+              From live logistics maps to AI tutors — concept builds and product demos
+              that show how we approach real business problems end to end.
             </p>
           </div>
 

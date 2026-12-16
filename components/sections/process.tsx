@@ -17,7 +17,7 @@ export function Process() {
         <Reveal className="max-w-2xl">
           <p className="font-semibold text-brand-red">How we work</p>
           <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-night sm:text-5xl">
-            A clear path from idea to live product.
+            Discover → Design → Develop → Deploy → Support.
           </h2>
         </Reveal>
 
@@ -26,7 +26,7 @@ export function Process() {
             <motion.div style={{ scaleX: progress }} className="h-full origin-left bg-arc-gradient" />
           </div>
 
-          <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
+          <ol className="grid gap-10 md:grid-cols-5 md:gap-6">
             {process.map((p, i) => (
               <motion.li
                 key={p.step}

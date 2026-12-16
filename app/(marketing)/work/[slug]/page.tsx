@@ -11,7 +11,7 @@ import { GenerativeCover } from "@/components/ui/generative-cover";
 import { Reveal } from "@/components/ui/reveal";
 import { getProject, getProjects } from "@/lib/api";
 import { siteConfig } from "@/lib/seo";
-import { services, type MockupKind, type ProjectCategory, type ServiceKey } from "@/lib/site-data";
+import { isConceptProject, services, type MockupKind, type ProjectCategory, type ServiceKey } from "@/lib/site-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHero
-        eyebrow={`${project.category} · ${project.year}`}
+        eyebrow={`${project.category} · ${project.year}${isConceptProject(project.slug) ? " · Concept project" : ""}`}
         title={project.name}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: project.name }]}
       >

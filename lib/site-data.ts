@@ -87,6 +87,92 @@ export const services = [
 
 export type ServiceKey = (typeof services)[number]["key"];
 
+/** The 10 services grouped into 4 solution areas (homepage "Business solutions"). */
+export const serviceGroups: {
+  number: string;
+  title: string;
+  description: string;
+  services: ServiceKey[];
+}[] = [
+  {
+    number: "01",
+    title: "Software engineering",
+    description: "SaaS platforms, CRM & ERP systems, web applications, mobile apps and custom software.",
+    services: ["web", "mobile", "cloud"],
+  },
+  {
+    number: "02",
+    title: "AI & automation",
+    description: "AI agents, workflow automation, business integrations and intelligent assistants.",
+    services: ["ai"],
+  },
+  {
+    number: "03",
+    title: "Product & experience design",
+    description: "UI/UX, branding, product design and game development.",
+    services: ["design", "games"],
+  },
+  {
+    number: "04",
+    title: "Growth & digital marketing",
+    description: "SEO, Google & Meta ads, e-commerce and content that brings in customers.",
+    services: ["seo", "ads", "ecommerce", "content"],
+  },
+];
+
+/** Industries we build for (homepage "Industries we serve"). */
+export const industries = [
+  { name: "Logistics", body: "Fleet tracking, dispatch dashboards and carrier integrations." },
+  { name: "Healthcare", body: "Booking, telehealth and patient portals built with privacy in mind." },
+  { name: "E-commerce", body: "Online stores, inventory and order management that scale." },
+  { name: "Finance", body: "Dashboards, reporting and secure internal tools." },
+  { name: "SMEs & startups", body: "MVPs, CRMs and automation that save hours every week." },
+];
+
+/** "Why businesses choose us" points. Only list commitments we actually keep. */
+export const trustPoints = [
+  {
+    title: "Code ownership",
+    body: "Your code, your infrastructure and your intellectual property — from day one.",
+  },
+  {
+    title: "Global delivery",
+    body: "Remote collaboration with daily overlap with UK and EU hours, plus a window for North America.",
+  },
+  {
+    title: "Direct communication",
+    body: "Work directly with the engineers building your product — no middlemen.",
+  },
+  {
+    title: "Long-term support",
+    body: "Maintenance, updates and ongoing technical support after launch.",
+  },
+];
+
+/** Homepage FAQ (also emitted as FAQPage structured data). */
+export const homeFaqs = [
+  {
+    q: "How much does a project cost?",
+    a: "It depends on scope. After a short discovery call we send a fixed quote or a monthly estimate, broken down by feature, so you know exactly what you're paying for.",
+  },
+  {
+    q: "How long does it take?",
+    a: "A business website usually takes 2–4 weeks, an MVP or mobile app 6–12 weeks. You get a working demo every week, so you see progress from the start.",
+  },
+  {
+    q: "Who owns the code?",
+    a: "You do. The repository, infrastructure accounts and documentation are yours from day one, and everything is handed over when the project ends.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes. We offer monthly maintenance covering hosting, backups, security updates, bug fixes and small improvements.",
+  },
+  {
+    q: "Can you work in my time zone?",
+    a: "We overlap with UK and EU business hours every day and keep a dedicated window for North American clients.",
+  },
+];
+
 /** Technologies shown in the scrolling strip under the hero. */
 export const techStack = [
   "Next.js",
@@ -237,6 +323,13 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * Slugs of the sample concept builds above. They're labelled "Concept project" on the
+ * site; real client projects added from the admin panel get new slugs and no label.
+ */
+const conceptSlugs = new Set(projects.map((p) => p.slug));
+export const isConceptProject = (slug: string) => conceptSlugs.has(slug);
+
 /** Working commitments (shown with count-up numbers). */
 export const stats = [
   { value: 24, suffix: "h", label: "first reply to every enquiry" },
@@ -258,13 +351,18 @@ export const process = [
   },
   {
     step: "03",
-    title: "Build",
+    title: "Develop",
     body: "Weekly releases to a staging link you can try yourself. No black-box months.",
   },
   {
     step: "04",
-    title: "Launch & scale",
-    body: "Monitoring, support and a roadmap partner once you're live.",
+    title: "Deploy",
+    body: "Launch on infrastructure you own, with monitoring and backups set up from day one.",
+  },
+  {
+    step: "05",
+    title: "Support",
+    body: "Maintenance, updates and a roadmap partner once you're live.",
   },
 ];
 

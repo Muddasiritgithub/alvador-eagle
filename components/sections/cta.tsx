@@ -22,14 +22,14 @@ export function CtaBand({
               href="/contact"
               className="group flex items-center gap-1.5 rounded-full bg-night px-6 py-3 font-semibold text-white transition-colors hover:bg-night/85"
             >
-              Start a project
+              Book a discovery call
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/services"
               className="rounded-full bg-white/30 px-6 py-3 font-semibold text-night backdrop-blur transition-colors hover:bg-white/50"
             >
-              Explore services
+              Explore our solutions
             </Link>
           </div>
         </div>

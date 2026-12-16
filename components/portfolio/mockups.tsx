@@ -363,9 +363,9 @@ function GrowthScreen() {
       <div className="p-4 text-[10px]">
         <div className="grid grid-cols-3 gap-2">
           {[
-            ["Organic visits", "+212%", "text-brand-green"],
-            ["Ad ROAS", "4.2×", "text-brand-blue"],
-            ["Bookings", "+138%", "text-brand-red"],
+            ["Organic visits", "Tracked", "text-brand-green"],
+            ["Ad ROAS", "Weekly", "text-brand-blue"],
+            ["Bookings", "Live", "text-brand-red"],
           ].map(([k, v, c]) => (
             <div key={k} className="rounded-lg border border-paper-line p-2">
               <p className="text-night-muted">{k}</p>

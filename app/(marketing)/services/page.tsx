@@ -5,7 +5,7 @@ import { Services } from "@/components/sections/services";
 import { PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
-  title: "Services — Websites, Apps, Games, SEO, Ads & More",
+  title: "Solutions — AI Automation, Custom Software, Apps, Design & Marketing",
   description:
     "Ten IT and digital services under one roof: website and app development, games, AI, design, SEO, ads, content writing, e-commerce and hosting.",
   alternates: { canonical: "/services" },

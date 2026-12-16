@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-          { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.url}/#services` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${siteConfig.url}/services` },
           { "@type": "ListItem", position: 3, name: service.title, item: url },
         ],
       },
@@ -84,7 +84,7 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         eyebrow="Services"
         title={service.title}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/#services" }, { label: service.title }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]}
       >
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] [&>*]:min-w-0">
           <div>

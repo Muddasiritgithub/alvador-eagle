@@ -2,13 +2,14 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Clock, Globe2, Loader2, Mail } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, Clock, Globe2, Loader2, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Reveal } from "@/components/ui/reveal";
 import { ApiError, createLead } from "@/lib/api";
+import { siteConfig } from "@/lib/seo";
 import { services, type ServiceKey } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -97,6 +98,31 @@ export function Contact({ defaultService }: { defaultService?: ServiceKey }) {
               <Globe2 className="h-5 w-5 text-brand-red" /> Remote-first · working with clients worldwide
             </li>
           </ul>
+
+          {(siteConfig.bookingUrl || siteConfig.whatsapp) && (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {siteConfig.bookingUrl && (
+                <a
+                  href={siteConfig.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full bg-night px-5 py-3 font-semibold text-white transition-colors hover:bg-night/85"
+                >
+                  <CalendarDays className="h-4 w-4" /> Book a discovery call
+                </a>
+              )}
+              {siteConfig.whatsapp && (
+                <a
+                  href={`https://wa.me/${siteConfig.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full border border-paper-line px-5 py-3 font-semibold text-night transition-colors hover:border-night"
+                >
+                  <MessageCircle className="h-4 w-4 text-emerald-600" /> Chat on WhatsApp
+                </a>
+              )}
+            </div>
+          )}
         </Reveal>
 
         <Reveal delay={0.1}>

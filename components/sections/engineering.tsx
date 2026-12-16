@@ -30,10 +30,10 @@ const CODE: Token[][] = [
 ];
 
 const LOG = [
-  ["✓", "Lint, types and 412 tests passed", "text-brand-green"],
-  ["✓", "Migrations applied (3 pending → 0)", "text-brand-green"],
-  ["→", "Deploying to eu-central, us-east, ap-south", "text-brand-blue"],
-  ["✓", "Live in 48s · zero downtime", "text-brand-amber-soft"],
+  ["✓", "Lint and type checks passed", "text-brand-green"],
+  ["✓", "Automated tests passed", "text-brand-green"],
+  ["→", "Applying database migrations", "text-brand-blue"],
+  ["✓", "Deployed · zero downtime", "text-brand-amber-soft"],
 ] as const;
 
 const POINTS = [
@@ -57,8 +57,8 @@ export function Engineering() {
             Engineered like infrastructure, not like a template.
           </h2>
           <p className="mt-5 text-lg text-text-muted">
-            Clean architecture, typed APIs and a release pipeline you can trust. The same
-            standards we apply to platforms that handle millions of requests a day.
+            Clean architecture, typed APIs and a release pipeline you can trust — so your
+            product stays fast, secure and easy to extend as your business grows.
           </p>
           <ul className="mt-8 space-y-4">
             {POINTS.map((p) => (

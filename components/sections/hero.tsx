@@ -19,7 +19,7 @@ const ROADMAP = [
 /** Code-drawn product mockups — the hero "imagery". Illustrates how we work, no invented metrics. */
 function HeroVisual() {
   return (
-    <div className="relative mx-auto h-[560px] w-full max-w-[520px] sm:h-[600px] lg:mx-0">
+    <div className="relative mx-auto h-[600px] w-full max-w-[520px] sm:h-[640px] lg:mx-0">
       {/* Project roadmap card */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -66,7 +66,7 @@ function HeroVisual() {
         initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.55, ease }}
-        className="absolute -bottom-4 left-0 w-[180px] sm:w-[210px]"
+        className="absolute -bottom-10 left-0 w-[180px] sm:w-[210px]"
       >
         <motion.div
           animate={{ y: [0, -10, 0] }}
